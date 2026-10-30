@@ -392,7 +392,7 @@ function RequestSlot({
       )}
 
       {isComplete && (
-        <div className="rounded-2xl bg-white/80 p-1">
+        <div className="rounded-2xl border-2 border-neon-green bg-neon-green-soft p-1 shadow-[0_0_10px_2px_var(--color-neon-green)]">
           <DailyItem
             itemId={request.itemId}
             width={itemWidth}

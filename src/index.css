@@ -79,4 +79,8 @@ body {
   --color-success: #6ca99b;
   --color-warning: #dca55b;
   --color-destructive: #d67878;
+
+  /* Correct-answer reveal (e.g. Alienado's post-game answer highlight) */
+  --color-neon-green: #39ff14;
+  --color-neon-green-soft: #ddffd0;
 }
