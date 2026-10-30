@@ -56,6 +56,7 @@ export function VitralGame({ data, initialState }: VitralGameProps) {
     targetGroupSlotIndexes,
     hiddenPieceIds,
     justDroppedPieceIds,
+    justLockedPieceIds,
     getBorders,
     correctPieces,
   } = useVitralEngine(data, initialState);
@@ -105,6 +106,7 @@ export function VitralGame({ data, initialState }: VitralGameProps) {
         targetGroupSlotIndexes={targetGroupSlotIndexes}
         hiddenPieceIds={hiddenPieceIds}
         justDroppedPieceIds={justDroppedPieceIds}
+        justLockedPieceIds={justLockedPieceIds}
         activeDrag={activeDrag}
         boardRef={boardRef}
         getBorders={getBorders}

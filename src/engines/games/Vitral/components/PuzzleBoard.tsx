@@ -50,6 +50,11 @@ type PuzzleBoardProps = {
    */
   justDroppedPieceIds: Set<number>;
   /**
+   * Set of piece ids that just locked into their final slot this render,
+   * triggering a one-time glow animation.
+   */
+  justLockedPieceIds: Set<number>;
+  /**
    * Metadata for the drag currently in progress, if any.
    */
   activeDrag: {
@@ -96,6 +101,7 @@ export function PuzzleBoard({
   targetGroupSlotIndexes,
   hiddenPieceIds,
   justDroppedPieceIds,
+  justLockedPieceIds,
   activeDrag,
   boardRef,
   getBorders,
@@ -158,6 +164,8 @@ export function PuzzleBoard({
                 skipEnterTransition={justDroppedPieceIds.has(piece.id)}
                 disabled={isComplete || piece.id === index}
                 borders={getBorders(index)}
+                isLocked={piece.id === index}
+                justLocked={justLockedPieceIds.has(piece.id)}
                 onPointerDown={startDrag}
               />
             );

@@ -1,6 +1,11 @@
 import { motion } from 'motion/react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { BORDER_STYLE, COLS } from '../utils/constants';
+import {
+  BORDER_STYLE,
+  COLS,
+  LOCKED_BORDER_STYLE,
+  LOCKED_GLOW_DURATION_MS,
+} from '../utils/constants';
 import type { PieceBorders } from '../utils/types';
 import { PieceArtwork } from './PieceArtwork';
 
@@ -52,6 +57,17 @@ type PuzzlePieceProps = {
    */
   borders: PieceBorders;
   /**
+   * Whether this piece is sitting in its final solved slot. Locked pieces
+   * render a gold border on their exposed seams instead of the regular
+   * dark one, so solved clusters stand out from the rest of the board.
+   */
+  isLocked: boolean;
+  /**
+   * Whether this piece just locked into its final slot this render, so it
+   * should play a one-time gold glow animation.
+   */
+  justLocked: boolean;
+  /**
    * Called when the player starts dragging this piece.
    */
   onPointerDown: (
@@ -63,9 +79,11 @@ type PuzzlePieceProps = {
 /**
  * Renders one draggable Vitral piece at its absolute board position,
  * animating between slots and hiding seams between already-connected
- * neighbors.
+ * neighbors. Pieces locked into their final slot render a gold border and
+ * play a one-time glow the moment they first lock in.
  *
- * @param props Piece identity, board position, sizing, and drag handler.
+ * @param props Piece identity, board position, sizing, lock state, and
+ *   drag handler.
  * @returns The rendered puzzle piece button.
  */
 export function PuzzlePiece({
@@ -79,12 +97,15 @@ export function PuzzlePiece({
   skipEnterTransition,
   disabled,
   borders,
+  isLocked,
+  justLocked,
   onPointerDown,
 }: PuzzlePieceProps) {
   const col = currentSlotIndex % COLS;
   const row = Math.floor(currentSlotIndex / COLS);
   const left = col * cellWidth;
   const top = row * cellHeight;
+  const borderStyle = isLocked ? LOCKED_BORDER_STYLE : BORDER_STYLE;
 
   return (
     <motion.button
@@ -118,12 +139,21 @@ export function PuzzlePiece({
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          borderTop: borders.top ? BORDER_STYLE : 'none',
-          borderRight: borders.right ? BORDER_STYLE : 'none',
-          borderBottom: borders.bottom ? BORDER_STYLE : 'none',
-          borderLeft: borders.left ? BORDER_STYLE : 'none',
+          borderTop: borders.top ? borderStyle : 'none',
+          borderRight: borders.right ? borderStyle : 'none',
+          borderBottom: borders.bottom ? borderStyle : 'none',
+          borderLeft: borders.left ? borderStyle : 'none',
         }}
       />
+
+      {justLocked && (
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            animation: `vitral-piece-lock-glow ${LOCKED_GLOW_DURATION_MS}ms ease-out`,
+          }}
+        />
+      )}
     </motion.button>
   );
 }

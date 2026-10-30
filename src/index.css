@@ -40,6 +40,20 @@ body {
   }
 }
 
+/* Played once on Vitral's puzzle pieces when they first lock into their
+   final solved slot (see PuzzlePiece.tsx). */
+@keyframes vitral-piece-lock-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.9);
+  }
+  60% {
+    box-shadow: 0 0 18px 8px rgba(255, 215, 0, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+  }
+}
+
 @theme {
   --color-chrome: var(--color-slate-900);
   /* Main brand */

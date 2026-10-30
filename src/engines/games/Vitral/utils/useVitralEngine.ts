@@ -18,6 +18,7 @@ import { gameInfo } from '../info';
 import {
   COLS,
   HEART_LOSS_INTERVAL_SECONDS,
+  LOCKED_GLOW_DURATION_MS,
   MIRAGE_CYCLE_INTERVAL_SECONDS,
   VITRAL_TOTAL_HEARTS,
 } from './constants';
@@ -26,6 +27,7 @@ import {
   countConnections,
   countCorrectPieces,
   getConnectedGroupIndices,
+  getLockedPieceIds,
   getPieceBorders,
   getTotalPossibleConnections,
   isPieceLocked,
@@ -95,6 +97,9 @@ export function useVitralEngine(
   }));
   const [showResults, setShowResults] = useState(false);
   const [justDroppedPieceIds, setJustDroppedPieceIds] = useState<Set<number>>(
+    () => new Set(),
+  );
+  const [justLockedPieceIds, setJustLockedPieceIds] = useState<Set<number>>(
     () => new Set(),
   );
   const [measures, setMeasures] = useState<BoardMeasures>({
@@ -263,6 +268,20 @@ export function useVitralEngine(
     return () => cancelAnimationFrame(frameId);
   }, [justDroppedPieceIds]);
 
+  // Clears the just-locked set once its one-time glow animation has
+  // finished playing.
+  useEffect(() => {
+    if (justLockedPieceIds.size === 0) {
+      return;
+    }
+
+    const timeoutId = setTimeout(() => {
+      setJustLockedPieceIds(new Set());
+    }, LOCKED_GLOW_DURATION_MS);
+
+    return () => clearTimeout(timeoutId);
+  }, [justLockedPieceIds]);
+
   const finishDrag = useCallback(
     (nextTargetIndex: number) => {
       const activeDrag = dragRef.current;
@@ -300,11 +319,16 @@ export function useVitralEngine(
         return;
       }
 
-      const connectionsAfter = countConnections(nextGrid);
-      const newlyLockedPieces = Math.max(
-        0,
-        countCorrectPieces(nextGrid) - countCorrectPieces(gridRef.current),
+      const previousLockedIds = getLockedPieceIds(gridRef.current);
+      const newlyLockedIds = new Set(
+        [...getLockedPieceIds(nextGrid)].filter(
+          (id) => !previousLockedIds.has(id),
+        ),
       );
+      setJustLockedPieceIds(newlyLockedIds);
+
+      const connectionsAfter = countConnections(nextGrid);
+      const newlyLockedPieces = newlyLockedIds.size;
       const nextStatus =
         connectionsAfter === totalPossibleConnections
           ? GAME_LIFECYCLE_STATUS.WIN
@@ -567,6 +591,7 @@ export function useVitralEngine(
     targetGroupSlotIndexes,
     hiddenPieceIds,
     justDroppedPieceIds,
+    justLockedPieceIds,
     getBorders: (index: number) =>
       getPieceBorders(index, session.grid, measures.totalSlots),
     correctPieces,

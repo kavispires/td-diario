@@ -115,6 +115,21 @@ export function isPieceLocked(grid: GridState, index: number): boolean {
 }
 
 /**
+ * Collects the ids of every piece currently sitting in its final solved
+ * slot, used to detect which pieces newly locked in after a move.
+ *
+ * @param grid - Board arrangement to inspect.
+ * @returns Set of locked piece ids.
+ */
+export function getLockedPieceIds(grid: GridState): Set<number> {
+  return new Set(
+    grid
+      .map((piece, index) => (piece?.id === index ? piece.id : null))
+      .filter((id): id is number => id !== null),
+  );
+}
+
+/**
  * Computes the total number of seams in a solved puzzle with `rows` rows.
  *
  * @param rows - Number of rows in today's puzzle.
