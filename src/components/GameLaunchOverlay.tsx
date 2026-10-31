@@ -5,6 +5,7 @@ import { loadLocalToday } from '@hooks/useDailyLocalToday';
 import { getCardState } from '@hooks/useGameProgress';
 import { useGetDailyChallenges } from '@hooks/useGetDailyChallenges';
 import { useAppRuntimeStore } from '@store/useAppRuntimeStore';
+import { cn } from '@utils/cn';
 import { GAME_LIFECYCLE_STATUS } from '@utils/constants';
 import { AnimatePresence, motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
@@ -89,6 +90,9 @@ export function GameLaunchOverlay() {
         )
       : undefined;
   const playLabel = PLAY_BUTTON_LABELS[cardState ?? 'available'];
+  // Contribution games use a near-white theme color, so the outlined/ghost
+  // buttons need dark (instead of white) text/border for contrast.
+  const isLightTheme = gameInfo?.type === 'contribution';
 
   function handlePlay() {
     if (!launchingGame) {
@@ -165,7 +169,11 @@ export function GameLaunchOverlay() {
                 <Button
                   variant="outlined"
                   block
-                  className="border-white text-white hover:bg-white/10"
+                  className={cn(
+                    isLightTheme
+                      ? 'border-black text-black hover:bg-black/10'
+                      : 'border-white text-white hover:bg-white/10',
+                  )}
                   onClick={handleRules}
                 >
                   Regras
@@ -173,7 +181,11 @@ export function GameLaunchOverlay() {
                 <Button
                   variant="ghost"
                   block
-                  className="text-white hover:bg-white/10"
+                  className={cn(
+                    isLightTheme
+                      ? 'text-black hover:bg-black/10'
+                      : 'text-white hover:bg-white/10',
+                  )}
                   onClick={handleClose}
                 >
                   Voltar

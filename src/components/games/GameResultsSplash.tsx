@@ -2,6 +2,7 @@ import { GameLogos } from '@components/hub/GameLogos';
 import { Button } from '@components/ui/Button';
 import { Text, Title } from '@components/ui/Typography';
 import { gameInfos } from '@engines';
+import { cn } from '@utils/cn';
 import { withAlpha } from '@utils/helpers';
 import type { ShareResult } from '@utils/shareResults';
 import { Puzzle, Share2 } from 'lucide-react';
@@ -67,6 +68,9 @@ export function GameResultsSplash({
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const gameInfo = gameInfos[gameId];
+  // Contribution games use a near-white theme color, so the outlined/ghost
+  // footer buttons need dark (instead of white) text/border for contrast.
+  const isLightTheme = gameInfo.type === 'contribution';
 
   /**
    * Shares (or copies to the clipboard as a fallback) a short recap of
@@ -148,7 +152,11 @@ export function GameResultsSplash({
               size="small"
               icon={<Puzzle />}
               block
-              className="border-white text-white hover:bg-white/10"
+              className={cn(
+                isLightTheme
+                  ? 'border-black text-black hover:bg-black/10'
+                  : 'border-white text-white hover:bg-white/10',
+              )}
               onClick={() => navigate('/')}
             >
               Voltar ao Hub
@@ -157,7 +165,11 @@ export function GameResultsSplash({
               variant="ghost"
               size="small"
               block
-              className="text-white hover:bg-white/10"
+              className={cn(
+                isLightTheme
+                  ? 'text-black hover:bg-black/10'
+                  : 'text-white hover:bg-white/10',
+              )}
               onClick={onClose}
             >
               Ver jogo
