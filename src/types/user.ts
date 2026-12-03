@@ -1,7 +1,7 @@
 /**
  * A game's completion outcome, as recorded in `DailyUser.today.results`.
  */
-export type GameCompletionStatus = 'win' | 'lose';
+export type GameCompletionStatus = 'tried' | 'win' | 'lose';
 
 /**
  * Aggregate play statistics for a single game, keyed by game id under
@@ -9,7 +9,7 @@ export type GameCompletionStatus = 'win' | 'lose';
  */
 export type GameStat = {
   /**
-   * Total number of times the user has completed this game (win or lose).
+   * Total days the user has tried, won, or lost this game.
    */
   timesPlayed: number;
   /**

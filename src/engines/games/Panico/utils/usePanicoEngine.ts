@@ -96,15 +96,18 @@ export function usePanicoEngine(
       if (isWin) {
         playSFX('win');
         logAnalyticsEvent(getGameAnalyticsEventName(gameInfo.key, 'win'));
+      } else {
+        playSFX('select');
+      }
+
+      if (isWin || farthestButtonIndex >= HUB_COMPLETION_BUTTON_THRESHOLD) {
         recordGameCompletion(
           gameInfo.key,
           gameInfo.release,
-          'win',
+          isWin ? 'win' : 'tried',
           state.cloudSynced,
           () => updateLocalStorage({ cloudSynced: true }),
         );
-      } else {
-        playSFX('select');
       }
 
       setState((previousState) => ({

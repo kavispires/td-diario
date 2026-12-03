@@ -218,16 +218,19 @@ export function useAquiOEngine(
         playSFX(isWin ? 'win' : 'correct');
       }
 
-      if (isWin) {
-        stopRound('win');
-        logAnalyticsEvent(getGameAnalyticsEventName(gameInfo.key, 'win'));
+      if (isWin || nextDiscIndex >= HUB_COMPLETION_DISC_THRESHOLD) {
         recordGameCompletion(
           gameInfo.key,
           gameInfo.release,
-          'win',
+          isWin ? 'win' : 'tried',
           state.cloudSynced,
           () => updateLocalStorage({ cloudSynced: true }),
         );
+      }
+
+      if (isWin) {
+        stopRound('win');
+        logAnalyticsEvent(getGameAnalyticsEventName(gameInfo.key, 'win'));
       }
 
       return;
