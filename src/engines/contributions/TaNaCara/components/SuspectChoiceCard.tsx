@@ -1,6 +1,6 @@
 import { Segmented } from '@components/ui/Segmented';
 import { Text } from '@components/ui/Typography';
-import { useTDBaseUrl } from '@hooks/useTDBaseUrl';
+import { useTDImageCardUrl } from '@hooks/useTDImageCardUrl';
 import { cn } from '@utils/cn';
 import type { DailyTaNaCaraVariant } from 'types/games';
 import { getSuspectImageId } from '../utils/helpers';
@@ -88,8 +88,7 @@ export function SuspectChoiceCard({
   onAnswerChange,
   width,
 }: SuspectChoiceCardProps) {
-  const { getUrl } = useTDBaseUrl('images');
-  const imagePath = getSuspectImageId(suspectId, variant).replaceAll('-', '/');
+  const imageUrl = useTDImageCardUrl(getSuspectImageId(suspectId, variant));
 
   return (
     <div
@@ -103,7 +102,7 @@ export function SuspectChoiceCard({
     >
       <div className="relative aspect-[2/3] bg-border">
         <img
-          src={getUrl(`${imagePath}.jpg`)}
+          src={imageUrl}
           alt={`Retrato de ${name}`}
           className="h-full w-full object-cover"
           loading="lazy"

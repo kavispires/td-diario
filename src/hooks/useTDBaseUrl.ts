@@ -10,7 +10,13 @@
  * @throws If the library is invalid or the base URL or library folder is not configured.
  */
 export function useTDBaseUrl(
-  library: 'assets' | 'classic' | 'images' | 'sprites' | 'resources',
+  library:
+    | 'assets'
+    | 'classic'
+    | 'images'
+    | 'images-decks'
+    | 'sprites'
+    | 'resources',
 ) {
   const baseUrl: string | undefined = import.meta.env.VITE__TD_BASE_URL;
   let folder: string | undefined = '';
@@ -21,6 +27,9 @@ export function useTDBaseUrl(
       break;
     case 'images':
       folder = import.meta.env.VITE__TD_IMAGES;
+      break;
+    case 'images-decks':
+      folder = import.meta.env.VITE__TD_IMAGES_DECKS;
       break;
     case 'sprites':
       folder = import.meta.env.VITE__TD_SPRITES;
