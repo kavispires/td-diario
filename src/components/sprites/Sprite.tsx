@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import type { CSSProperties, HTMLAttributes } from 'react';
 import { Tooltip } from '../ui/Tooltip';
+import { getSpriteQueryOptions } from './queries';
 
 /**
  * Default width/height, in pixels, applied to a {@link Sprite} when `width`
@@ -63,16 +64,7 @@ export function Sprite({
   const { getUrl } = useTDBaseUrl('sprites');
 
   const { isLoading, data, isError } = useQuery({
-    queryKey: ['sprite', source],
-    queryFn: async () => {
-      const response = await fetch(getUrl(`${source}.svg`));
-
-      if (!response.ok) {
-        throw new Error(`Failed to load sprite source: ${source}`);
-      }
-
-      return await response.text();
-    },
+    ...getSpriteQueryOptions(source, getUrl(`${source}.svg`)),
     enabled: !!spriteId && !!source,
   });
 

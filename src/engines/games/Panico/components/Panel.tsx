@@ -7,6 +7,7 @@ import {
   PANICO_START_DELAY_MS,
 } from '../utils/constants';
 import type { ButtonEntry } from '../utils/types';
+import { usePanicoSprites } from '../utils/usePanicoSprites';
 import { ButtonPuzzle } from './ButtonPuzzle';
 
 /**
@@ -64,6 +65,7 @@ export function Panel({
   onStart,
   size,
 }: PanelProps) {
+  const sprites = usePanicoSprites(buttons);
   const [phase, setPhase] = useState<'idle' | 'processing' | 'active'>('idle');
   const timeoutRef = useRef<number | null>(null);
   const activeButton = useMemo(
@@ -86,6 +88,10 @@ export function Panel({
   }, []);
 
   function handleStart() {
+    if (!sprites.isReady) {
+      return;
+    }
+
     setPhase('processing');
     timeoutRef.current = window.setTimeout(() => {
       onStart();
@@ -141,10 +147,30 @@ export function Panel({
           <Button
             variant="primary"
             size="small"
+            disabled={!sprites.isReady}
+            loading={!sprites.isReady && sprites.isLoading}
             onClick={handleStart}
           >
             Iniciar
           </Button>
+          {sprites.isError && (
+            <>
+              <Text
+                role="alert"
+                className="text-sm text-destructive"
+              >
+                Não foi possível carregar as imagens do jogo.
+              </Text>
+              <Button
+                variant="outlined"
+                size="small"
+                loading={sprites.isLoading}
+                onClick={sprites.retry}
+              >
+                Tentar novamente
+              </Button>
+            </>
+          )}
         </div>
       </div>
     );

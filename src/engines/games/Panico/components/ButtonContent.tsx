@@ -5,6 +5,7 @@ import { cn } from '@utils/cn';
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
 import type { ButtonEntry } from '../utils/types';
+import { getWarehouseGoodSource } from '../utils/usePanicoSprites';
 
 /**
  * Props accepted by {@link ButtonContent}.
@@ -45,20 +46,6 @@ function getPtValue(value: unknown): string {
   }
 
   return '';
-}
-
-/**
- * Resolves warehouse-good sprite coordinates from an encoded good id.
- *
- * @param goodId Encoded warehouse-good id such as `good-32`.
- * @returns The sprite sheet source and symbol id.
- */
-function getWarehouseGoodSource(goodId: string): [string, string] {
-  const match = goodId.match(/\d+/);
-  const numId = match ? Number.parseInt(match[0] ?? '0', 10) : 0;
-  const spriteId = `good-${numId}`;
-  const source = `warehouse-goods-${Math.ceil(numId / 64) * 64}`;
-  return [source, spriteId];
 }
 
 /**
