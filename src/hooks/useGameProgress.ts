@@ -130,8 +130,8 @@ export function getCardState(
  * displayed with on the hub, reconciling its static `info.release` with
  * whether today's `dailyEngine` response actually included its challenge:
  *
- * - A game whose `releaseDate` is still in the future is never shown,
- *   unless its stage is `'demo'`.
+ * - A `'stable'` game with a future `releaseDate` is shown as `'soon'`.
+ *   Other games with a future release date are hidden unless they're demos.
  * - `'unreleased'` and `'retired'` games are never shown.
  * - `'stable'` games missing from today's response are auto-labeled
  *   `'maintenance'` (shown, disabled); `'stable'` games present but
@@ -153,7 +153,7 @@ export function resolveDisplayRelease(
   isPresent: boolean,
 ): GameInfo['release'] | null {
   if (info.release !== 'demo' && isFutureRelease(info.releaseDate)) {
-    return null;
+    return info.release === 'stable' ? 'soon' : null;
   }
 
   if (info.release === 'unreleased' || info.release === 'retired') {

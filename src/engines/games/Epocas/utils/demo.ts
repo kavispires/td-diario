@@ -1,10 +1,7 @@
 import type { DailyEpocasEntry } from 'types/games';
 
 /**
- * Builds a locally-generated Épocas challenge, used while the backend
- * doesn't yet serve this game's daily payload (demo release stage). The
- * sample is fixed and date-independent, since it's only ever shown as a
- * placeholder while the real daily challenge isn't available.
+ * Builds a fixed Épocas challenge for the development mock response.
  *
  * @returns A fixed demo `DailyEpocasEntry`.
  */

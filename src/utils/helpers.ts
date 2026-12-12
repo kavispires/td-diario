@@ -3,6 +3,7 @@ import {
   differenceInCalendarDays,
   differenceInMilliseconds,
   format,
+  parseISO,
   startOfTomorrow,
 } from 'date-fns';
 import { GAME_LIFECYCLE_STATUS } from './constants';
@@ -76,20 +77,20 @@ export function getMillisecondsUntilTomorrow(): number {
 export function isRecentRelease(releaseDate: string, maxDays = 21): boolean {
   const daysSinceRelease = differenceInCalendarDays(
     new Date(),
-    new Date(releaseDate),
+    parseISO(releaseDate),
   );
   return daysSinceRelease >= 0 && daysSinceRelease <= maxDays;
 }
 
 /**
  * Checks whether a `'YYYY-MM-DD'` release date is still in the future
- * (after today), used to keep not-yet-released games out of the hub grid.
+ * (after today), using the player's local calendar.
  *
  * @param releaseDate - The game's `GameInfo.releaseDate`.
  * @returns `true` when `releaseDate` is after today.
  */
 export function isFutureRelease(releaseDate: string): boolean {
-  return differenceInCalendarDays(new Date(releaseDate), new Date()) > 0;
+  return differenceInCalendarDays(parseISO(releaseDate), new Date()) > 0;
 }
 
 const methods = {
