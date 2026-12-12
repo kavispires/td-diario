@@ -136,8 +136,3 @@ export const HIGH_RESULTS_TITLE_PROGRESS_THRESHOLD = 12;
  * Number of solved discs represented by each recap item preview in the splash.
  */
 export const RESULTS_PREVIEW_GROUP_SIZE = 3;
-
-/**
- * Number of today's available items previewed before the player starts a run.
- */
-export const PRELOAD_ITEMS_LIMIT = GOAL;

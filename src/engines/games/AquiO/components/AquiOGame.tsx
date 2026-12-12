@@ -4,6 +4,7 @@ import { Hearts } from '@components/games/Hearts';
 import { SeeResultsButton } from '@components/games/SeeResultsButton';
 import { Button } from '@components/ui/Button';
 import { DualTranslate } from '@components/ui/DualTranslate';
+import { Flex } from '@components/ui/Flex';
 import { Segmented } from '@components/ui/Segmented';
 import { Surface } from '@components/ui/Surface';
 import { Text } from '@components/ui/Typography';
@@ -143,14 +144,27 @@ export function AquiOGame({ data, initialState }: AquiOGameProps) {
 
       {!isPlaying && (
         <div className="flex w-full flex-col items-center gap-4">
-          <Button
-            variant="primary"
-            size="small"
-            onClick={onStart}
-            disabled={isComplete}
+          <Flex
+            align="center"
+            justify="center"
+            gap="small"
           >
-            {attempts > 0 ? 'Tentar de novo' : 'Começar o desafio'}
-          </Button>
+            {attempts > 0 && !showResults && (
+              <SeeResultsButton
+                isComplete={attempts > 0}
+                setShowResults={setShowResults}
+              />
+            )}
+
+            <Button
+              variant="primary"
+              size="small"
+              onClick={onStart}
+              disabled={isComplete}
+            >
+              {attempts > 0 ? 'Tentar de novo' : 'Começar o desafio'}
+            </Button>
+          </Flex>
 
           <Segmented
             label="Modo:"
@@ -196,13 +210,6 @@ export function AquiOGame({ data, initialState }: AquiOGameProps) {
             />
           ))}
         </div>
-      )}
-
-      {!isPlaying && attempts > 0 && !showResults && (
-        <SeeResultsButton
-          isComplete={attempts > 0}
-          setShowResults={setShowResults}
-        />
       )}
 
       {!isPlaying && showResults && (
