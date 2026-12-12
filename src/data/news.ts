@@ -121,12 +121,6 @@ export const NEWS_ENTRIES: NewsEntry[] = [
   // {
   //   date: '2026-10-04',
   //   type: 'new-game',
-  //   gameId: 'epocas',
-  //   description: 'Viaje no tempo e adivinhe a época de cada coisa!',
-  // },
-  // {
-  //   date: '2026-10-04',
-  //   type: 'new-game',
   //   gameId: 'karaoke',
   //   description: 'Qual é a música? Cante junto e descubra!',
   // },
@@ -142,6 +136,12 @@ export const NEWS_ENTRIES: NewsEntry[] = [
     gameId: 'panico',
     description:
       'Você apertaria o botão? Quantas vezes? Siga as regras da sequência de botões e tente chegar ao final!',
+  },
+  {
+    date: '2026-12-21',
+    type: 'new-game',
+    gameId: 'epocas',
+    description: 'Coloque acontecimentos históricos em ordem cronológica!',
   },
 
   // --- Features / announcements ---
