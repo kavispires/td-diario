@@ -10,7 +10,7 @@ import { GAME_LIFECYCLE_STATUS } from '@utils/constants';
 import { getGameStatuses } from '@utils/helpers';
 import { playSFX } from '@utils/soundEffects';
 import { vibrate } from '@utils/vibrate';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DailyOrganikuEntry } from '../../../../types/games';
 import { gameInfo } from '../info';
 import {
@@ -41,6 +41,7 @@ export function useOrganikuEngine(
 ) {
   const [state, setState] = useState<GameState>(initialState);
   const [session, setSession] = useState<SessionState>(INITIAL_SESSION);
+  const sessionRef = useRef<SessionState>(INITIAL_SESSION);
   const [showResults, setShowResults] = useState(false);
 
   // Tiles that still need to be matched beyond the ones revealed by
@@ -59,32 +60,36 @@ export function useOrganikuEngine(
   }, [state]);
 
   function updateSession(next: Partial<SessionState>) {
-    setSession((prev) => ({ ...prev, ...next }));
+    sessionRef.current = { ...sessionRef.current, ...next };
+    setSession(sessionRef.current);
   }
 
   function onActivateTile(index: number) {
+    // Read the latest selection even before React renders a rapid tap.
+    const { activeTileIndex, pairActiveTileIndex } = sessionRef.current;
+    if (pairActiveTileIndex !== null) {
+      return;
+    }
+
     // Tapping the already-flipped tile unselects it.
-    if (session.activeTileIndex === index) {
+    if (activeTileIndex === index) {
       playSFX('bubbleOut');
       updateSession({ activeTileIndex: null });
       return;
     }
 
-    const flips = state.flips + 1;
-
     // First tile of a new pair.
-    if (session.activeTileIndex === null) {
+    if (activeTileIndex === null) {
       updateSession({ activeTileIndex: index });
-      setState((prev) => ({ ...prev, flips }));
+      setState((prev) => ({ ...prev, flips: prev.flips + 1 }));
       playSFX('bubbleIn');
       return;
     }
 
     // Second tile: show both, then resolve the match after a short delay.
     playSFX('bubbleIn');
-    const { activeTileIndex } = session;
     updateSession({ pairActiveTileIndex: index });
-    setState((prev) => ({ ...prev, flips }));
+    setState((prev) => ({ ...prev, flips: prev.flips + 1 }));
 
     setTimeout(() => {
       const activeItemId = data.grid[activeTileIndex];

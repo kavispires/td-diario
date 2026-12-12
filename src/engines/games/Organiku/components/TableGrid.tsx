@@ -83,9 +83,7 @@ export function TableGrid({
           revealed[index] ||
           activeTileIndex === index ||
           pairActiveTileIndex === index;
-        const isClickable =
-          !revealed[index] &&
-          (!disableButton || !unavailableIndexes.includes(index));
+        const isClickable = !revealed[index] && !disableButton;
         const isBlocked = unavailableIndexes.includes(index);
         const isActive =
           activeTileIndex === index || pairActiveTileIndex === index;
