@@ -1,0 +1,1 @@
+import{r as e}from"./jsx-runtime-BkSabwWG.js";import{n as t}from"./createLucideIcon-BlhVbf4T.js";import{C as n,T as r,w as i}from"./lodash-k1z9Bpvp.js";var a=e(t(),1);function o(){!i.current&&n();let[e]=(0,a.useState)(r.current);return e}export{o as t};

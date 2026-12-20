@@ -1,1 +1,0 @@
-import{Wr as e}from"./index-YAm952L7.js";function t(t,n=`images`,r=`jpg`){let i=t.replace(/-/g,`/`),a=n===`classic`?`classic`:i.startsWith(`td`)?`images-decks`:`images`,{getUrl:o}=e(a);return o(`${i}.${r}`)}export{t};
